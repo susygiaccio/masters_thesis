@@ -1,0 +1,43 @@
+# ---------------------------------------------------------------------------
+# PATIENT DATA: must never be pushed.
+# The Excel files contain patient IDs, birth dates and full medical reports.
+# Ignore every .xlsx/.xls/.csv inside data/; only data/README.md is published.
+# ---------------------------------------------------------------------------
+data/*
+!data/README.md
+
+# Belt and braces: ignore Excel files anywhere in the repo...
+*.xlsx
+*.xls
+~$*.xlsx
+# ...except the aggregated results table, which contains no patient data.
+!results/model_results.xlsx
+
+# ---------------------------------------------------------------------------
+# Large or regenerable outputs
+# ---------------------------------------------------------------------------
+# Model checkpoints written by the notebooks (several GB each)
+checkpoints/
+results_fold_*/
+.results/
+# Experiment-tracking logs (no longer used, but old runs may leave this folder)
+wandb/
+
+# ---------------------------------------------------------------------------
+# Local environment and private notes
+# ---------------------------------------------------------------------------
+venv/
+.venv/
+.env
+# Personal working notes and Claude Code settings
+.claude/
+
+# ---------------------------------------------------------------------------
+# Python / Jupyter / OS clutter
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,30 @@
+# Direct dependencies of the notebooks, figure scripts and summarization scripts (Python 3.12).
+# Versions are the ones the experiments were run with. For the exact full environment, see
+# requirements-lock.txt.
+#
+# torch was installed with CUDA 12.4 support, e.g.:
+#   pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+
+# Modelling
+torch==2.6.0
+transformers==5.8.1
+datasets==4.8.5
+accelerate==1.13.0
+sentencepiece==0.2.1      # needed by the AlbertTokenizer used for Albertina / Albertone
+protobuf==7.34.1
+
+# Data, metrics, plots
+pandas==3.0.3
+openpyxl==3.1.5           # lets pandas read/write the .xlsx files
+numpy==2.4.4
+scikit-learn==1.8.0
+scipy==1.17.1
+matplotlib==3.10.9
+nltk==3.9.4
+tqdm==4.67.3
+
+# Summarization step (also needs the ollama app running locally with the qwen2.5 model)
+ollama==0.6.2
+
+# Running the notebooks
+ipykernel==7.2.0
